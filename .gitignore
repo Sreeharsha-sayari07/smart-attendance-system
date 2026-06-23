@@ -1,0 +1,15 @@
+# Virtual environments
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Generated / user data — don't commit personal face photos or logs
+data/
+encodings/*.pkl
+logs/*.csv
+
+# OS
+.DS_Store

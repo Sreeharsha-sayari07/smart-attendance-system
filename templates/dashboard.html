@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Attendance Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; padding: 30px; }
+        h1 { font-size: 24px; margin-bottom: 8px; color: #38bdf8; }
+        .subtitle { color: #94a3b8; margin-bottom: 30px; font-size: 14px; }
+        .stats-row { display: flex; gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: #1e293b; border-radius: 10px; padding: 20px 30px; flex: 1; text-align: center; }
+        .stat-number { font-size: 36px; font-weight: bold; color: #38bdf8; }
+        .stat-label { color: #94a3b8; font-size: 13px; margin-top: 4px; }
+        table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; }
+        th { background: #0f172a; padding: 14px 16px; text-align: left; font-size: 13px; color: #94a3b8; text-transform: uppercase; }
+        td { padding: 14px 16px; border-top: 1px solid #334155; font-size: 14px; }
+        tr:hover td { background: #263548; }
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; background: #0c4a6e; color: #38bdf8; }
+        .confidence { color: #4ade80; font-weight: bold; }
+        .refresh-note { color: #64748b; font-size: 12px; margin-top: 16px; text-align: right; }
+    </style>
+</head>
+<body>
+    <h1>Face Recognition Attendance System</h1>
+    <p class="subtitle">Producer-Consumer Architecture | Real-time Logging</p>
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-number">{{ unique_people }}</div>
+            <div class="stat-label">People Recognized</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ total }}</div>
+            <div class="stat-label">Total Entries</div>
+        </div>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Confidence</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td><span class="badge">{{ record.Name }}</span></td>
+                <td>{{ record.Date }}</td>
+                <td>{{ record.Time }}</td>
+                <td class="confidence">{{ (record.Confidence | float * 100) | round(1) }}%</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="text-align:center; color:#64748b; padding:40px;">
+                    No attendance records yet. Run main.py to start the system.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p class="refresh-note">Refresh page to see latest entries</p>
+    <script>
+        setTimeout(() => location.reload(), 10000);
+    </script>
+</body>
+</html>
